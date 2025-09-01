@@ -1,0 +1,11 @@
+
+https://www.figma.com/community/file/1410401759476892833
+
+1 - Nessa aula entendi como criar um projeto vite no react e como usar o styled componente
+$ npm create vite@latest
+$ npm install styled-components@latest
+
+2 - Podemos usar o global css que são estylos disponibilizados na web onde normalizam 
+o padrão de scc entre os navegadores e dispositivos
+ - Nesse ponto criamos a pasta componentes/EstilosGlobais/index.jsx onde inserimos o css global que baixamos.
+ - Dentro do nosso App.jsx importamos ele
