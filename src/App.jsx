@@ -6,11 +6,13 @@ import Banner from "./componentes/Banner"
 import bannerBackground from './assets/banner.png'
 import Galeria from "./componentes/Galeria"
 
-//import fotos from './fotos.json'
-//import { useState } from "react"
 import ModalZoom from "./componentes/ModalZoom"
 import Rodape from "./componentes/Rodape";
 import { useEffect, useState } from "react";
+
+import { Routes, Route, Link } from "react-router-dom";
+import UploadFoto from "./paginas/UploadFoto"; // .tsx é importável normalmente
+
 
 
 
@@ -57,8 +59,9 @@ const  App = () => {
       try {
         setLoading(true);
         setErro(null);
-//        const r = await fetch('/api/fotos?page=1&limit=30');
-        const r = await fetch('http://localhost:3001/api/fotos?page=1&limit=30');
+        const r = await fetch('/api/fotos?page=1&limit=30');
+        //const r = await fetch('http://localhost:3001/api/fotos?page=1&limit=30');
+        
 
         if (!r.ok) throw new Error('Falha ao carregar fotos');
         const { data } = await r.json();
@@ -83,7 +86,9 @@ const aoAlternarFavorito = async (foto) => {
   }
 
   try {
-    const r = await fetch(`http://localhost:3001/api/fotos/${foto.id}/favorito`, { method: 'PUT' });
+    const r = await fetch(`/api/fotos/${foto.id}/favorito`, { method: 'PUT' });
+    //const r = await fetch(`http://localhost:3001/api/fotos/${foto.id}/favorito`, { method: 'PUT' });
+
     if (!r.ok) throw new Error('Falha ao alternar favorito');
     const atualizado = await r.json();
 
@@ -104,8 +109,6 @@ const aoAlternarFavorito = async (foto) => {
   }
 };
 
-
-
   return (
     <>
     <FundoGradiente>
@@ -114,16 +117,39 @@ const aoAlternarFavorito = async (foto) => {
         <Cabecalho />
           <MainContainer>
           <BarraLateral />
-          <ConteudoGaleira>            
-            <Banner
-              texto="A galeria mais completa de fotos do espaço!"
-              backgroundImage={bannerBackground}
-            /> 
-            <Galeria 
-              aoFotoSelecionada={foto => setFotoSelecionada(foto)} 
-              aoAlternarFavorito={aoAlternarFavorito}
-              fotos={fotosDaGaleria}
-            />
+          <ConteudoGaleira>  
+            {/* Ação rápida para ir à página de upload */}
+              <div style={{ display: "flex", justifyContent: "flex-end", margin: "8px 0" }}>
+                <Link to="/upload" style={{ color: "#7bd7ff", fontWeight: 700 }}>
+                  + Enviar foto
+                </Link>
+              </div>          
+            <Routes>
+                {/* HOME (galeria) */}
+                <Route
+                  path="/"
+                  element={
+                    <>
+                      <Banner
+                        texto="A galeria mais completa de fotos do espaço!"
+                        backgroundImage={bannerBackground}
+                      />
+                      {erro && <p style={{ color: "salmon" }}>Erro: {erro}</p>}
+                      {loading && <p>Carregando fotos…</p>}
+                      {!loading && !erro && (
+                        <Galeria
+                          fotos={Array.isArray(fotosDaGaleria) ? fotosDaGaleria : []}
+                          aoFotoSelecionada={(f) => setFotoSelecionada(f)}
+                          aoAlternarFavorito={aoAlternarFavorito}
+                        />
+                      )}
+                    </>
+                  }
+                />
+
+                {/* PÁGINA DE UPLOAD */}
+                <Route path="/upload" element={<UploadFoto />} />
+              </Routes>
           </ConteudoGaleira>
         </MainContainer>
 

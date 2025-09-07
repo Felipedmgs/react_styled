@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",              // 👈 CJS (essencial)
+    "moduleResolution": "Node",
+    "rootDir": "src/backend",
+    "outDir": "dist/backend",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src/backend"]
+}
